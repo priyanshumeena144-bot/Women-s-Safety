@@ -180,9 +180,3 @@ SECURITY.md                        # Threat model, encryption & RBAC documentati
 
 ---
 
-## Resume-Ready Summary
-
-- Architected **SafeCircle**, a modern offline-first Women Safety Android app in **Kotlin, Jetpack Compose, MVVM + Clean Architecture, Hilt, Room, and Firebase** (upgraded from a 2022 Java/XML prototype).
-- Engineered **multi-trigger SOS** (5x power button, debounced shake, home widget) with **offline cellular SMS + Google Maps link**, auto-call, auto-recorded audio evidence, and a battery-aware foreground location service.
-- Secured private groups with **6-character join codes, Admin/Member RBAC Firestore security rules, AES-256-GCM encryption via AndroidKeyStore**, and **TypeScript Cloud Functions** for high-priority FCM alert fanout and audit logging.
-- Added automated **JUnit/MockK unit tests** and **GitHub Actions CI** verifying Android builds, unit tests, and Cloud Functions compilation on every push.
