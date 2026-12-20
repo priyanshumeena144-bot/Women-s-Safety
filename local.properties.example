@@ -1,0 +1,3 @@
+## Copy this file to local.properties and fill in your local SDK path and Maps API key.
+sdk.dir=C\:\\Users\\YOUR_USER\\AppData\\Local\\Android\\Sdk
+MAPS_API_KEY=YOUR_GOOGLE_MAPS_API_KEY

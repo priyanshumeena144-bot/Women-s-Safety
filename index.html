@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#e11d48" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="description" content="SafeCircle — Real personal & women safety web app with instant SOS, offline SMS/Call, live GPS tracking, private encrypted circles, safe-arrival timer, fake call, audio/video evidence vault, and nearby police & hospitals." />
+  <title>SafeCircle — Personal & Women Safety App</title>
+
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="manifest" href="manifest.json" />
+
+  <!-- Leaflet OpenStreetMap (Free, zero API key required) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Desktop Sidebar Navigation -->
+    <aside class="sidebar">
+      <a class="brand" href="#home" data-route="home">
+        <img class="brand-icon" src="icon.svg" alt="SafeCircle" />
+        <div class="brand-text">
+          <strong>SafeCircle</strong>
+          <small id="side-user-label">Personal Safety</small>
+        </div>
+      </a>
+
+      <nav class="side-nav" id="side-nav">
+        <button class="nav-item active" data-tab="home"><span class="ico">🛡</span><span>Safety & SOS</span></button>
+        <button class="nav-item" data-tab="circles"><span class="ico">👥</span><span>Private Circles</span></button>
+        <button class="nav-item" data-tab="map"><span class="ico">🗺</span><span>Nearby Help Map</span></button>
+        <button class="nav-item" data-tab="timer"><span class="ico">⏱</span><span>Safe-Arrival Timer</span></button>
+        <button class="nav-item" data-tab="vault"><span class="ico">🎙</span><span>Evidence Vault</span></button>
+        <button class="nav-item" data-tab="fakecall"><span class="ico">📞</span><span>Fake Call</span></button>
+        <button class="nav-item" data-tab="settings"><span class="ico">⚙</span><span>Contacts & Settings</span></button>
+      </nav>
+
+      <div class="side-footer">
+        <button id="install-pwa-btn" class="btn btn-indigo btn-sm btn-block" style="display:none;">⬇ Install App</button>
+        <button class="btn btn-primary btn-sm btn-block" onclick="App.triggerSosCountdown('Quick Sidebar SOS')">🚨 Trigger SOS</button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <img class="mobile-logo" src="icon.svg" alt="SafeCircle" />
+          <div class="page-title" id="topbar-title">Safety & SOS</div>
+        </div>
+        <div class="status-strip">
+          <span class="pill pill-emerald" id="pill-network">● Online</span>
+          <span class="pill pill-indigo" id="pill-gps">GPS Ready</span>
+          <span class="pill pill-emerald" id="pill-battery">🔋 --%</span>
+          <span class="pill pill-emerald" id="pill-enc" title="AES-256-GCM enabled">🔒 AES-256</span>
+        </div>
+      </header>
+
+      <main class="content" id="view-root"></main>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="bottom-nav" id="bottom-nav">
+      <button class="active" data-tab="home"><span class="ico">🛡</span><span>SOS</span></button>
+      <button data-tab="circles"><span class="ico">👥</span><span>Circles</span></button>
+      <button data-tab="map"><span class="ico">🗺</span><span>Map</span></button>
+      <button data-tab="timer"><span class="ico">⏱</span><span>Timer</span></button>
+      <button data-tab="vault"><span class="ico">🎙</span><span>Vault</span></button>
+      <button data-tab="settings"><span class="ico">⚙</span><span>Settings</span></button>
+    </nav>
+  </div>
+
+  <!-- Toasts -->
+  <div id="toast-container"></div>
+
+  <!-- Fake Call Full-Screen Overlay -->
+  <div id="fake-call-overlay" class="overlay hidden"></div>
+
+  <!-- PIN Lock Overlay -->
+  <div id="pin-overlay" class="overlay hidden"></div>
+
+  <!-- First-Time Setup / Modal -->
+  <div id="modal-backdrop" class="modal-backdrop hidden">
+    <div class="modal-card" id="modal-card"></div>
+  </div>
+
+  <script src="crypto.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

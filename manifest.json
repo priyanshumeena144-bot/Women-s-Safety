@@ -1,0 +1,41 @@
+{
+  "name": "SafeCircle — Women Safety App",
+  "short_name": "SafeCircle",
+  "description": "Offline-capable personal safety app with instant SOS, live GPS sharing, private circles, safe-arrival timer, fake call, audio/video evidence vault, and nearby police & hospitals.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0c0f14",
+  "theme_color": "#e11d48",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Trigger SOS",
+      "short_name": "SOS",
+      "description": "Open SafeCircle directly to Emergency SOS",
+      "url": "/?action=sos",
+      "icons": [{ "src": "/icon.svg", "sizes": "any" }]
+    },
+    {
+      "name": "Fake Call",
+      "short_name": "Fake Call",
+      "description": "Trigger an incoming fake call immediately",
+      "url": "/?action=fakecall",
+      "icons": [{ "src": "/icon.svg", "sizes": "any" }]
+    },
+    {
+      "name": "Safe-Arrival Timer",
+      "short_name": "Timer",
+      "description": "Start a Safe-Arrival check-in timer",
+      "url": "/?action=timer",
+      "icons": [{ "src": "/icon.svg", "sizes": "any" }]
+    }
+  ]
+}
